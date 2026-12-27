@@ -1,40 +1,12 @@
 ---@meta
 
 --[[
-    Gives access to HUD modifying functions.
+    The display: templates, objectives, markers, progress bars, messages, minimap, GPS and tutorials.
 ]]
 ---@class HUD
 HUD = {}
 
----@alias HUDTemplateId integer
----| 0 # Blank
----| 1 # LanguageSelection
----| 2 # LegalInfo
----| 3 # Loading
----| 4 # Transition
----| 5 # Default
----| 6 # Cinematic
----| 7 # Shop
----| 8 # Garage
----| 9 # PauseMenu
----| 10 # MissionFail
----| 11 # Death
----| 12 # PerksPopup
----| 13 # MissionMessage
----| 14 # BirdHunt
----| 15 # DLCMiniGame
----| 16 # Tutorial_Ambient
----| 17 # Tutorial_Disguise
----| 18 # Tutorial_Suspicion
----| 19 # Tutorial_WTF
-
---[[
-    Sets the HUD template.
-]]
----@param templateId HUDTemplateId # TODO
-function HUD.SetTemplate(templateId)
-end
-
+---The parts of the HUD.
 ---@alias HUDTypes integer
 ---| 0 # Credits
 ---| 1 # TitleScreen
@@ -79,388 +51,677 @@ end
 ---| 40 # Messagebox
 
 --[[
-    DEBUG FUNCTION! Creates a new HUD object of the given HUD type.
+    Shows a button prompt from a blueprint and returns its number. The callback runs when the button is pressed.
 ]]
----@param hudType HUDTypes # TODO
----@param movieName? string # TODO
-function HUD.LoadObject(hudType, movieName)
+---@param blueprint string
+---@param time? number
+---@param callback? string # the function to call, as "Module.Function"
+---@param self? table # given to your function as its first value
+---@param data? table # a list; its values are given to your function at the end
+---@return integer
+function HUD.AddButtonPrompt(blueprint, time, callback, self, data)
 end
 
 --[[
-    DEBUG FUNCTION! Deletes a HUD object by the given HUD type.
+    Shows an amount of contraband with a text. The game's scripts pass 2 and two numbers that are put into the text.
+
+    Example (AmbientRubberStamp.lua):
+    ```lua
+    HUD.AddContraband(nMoney, szText, 2, a_nNumerator, a_nDenominator, bForce)
+    ```
 ]]
----@param hudType HUDTypes # TODO
-function HUD.UnloadObject(hudType)
+---@param amount number
+---@param textId string
+---@param valueCount? integer
+---@param value1? any
+---@param value2? any
+---@param force? boolean
+function HUD.AddContraband(amount, textId, valueCount, value1, value2, force)
 end
 
 --[[
-    Adds a new directional arrow at the specified location.
+    Shows a mark on the ground at an object. Returns true if it worked.
+
+    Example (SabTaskObjective.lua):
+    ```lua
+    HUD.AddGroundDecal(hValue)
+    ```
 ]]
----@param handle Handle # TODO
----@param x number # TODO
----@param y number # TODO
----@param z number # TODO
-function HUD.ArrowOn(handle, x, y, z)
+---@param object Handle
+---@return boolean
+function HUD.AddGroundDecal(object)
 end
 
 --[[
-    Turns off the directional arrow.
+    Adds tips to the loading screen: a list of text IDs.
+
+    Example (RewardsManager.lua):
+    ```lua
+    HUD.AddLoadScreenTutorials(tPart1Table)
+    ```
+]]
+---@param textIds table
+function HUD.AddLoadScreenTutorials(textIds)
+end
+
+--[[
+    Adds an objective to the list and returns its number. objectiveType is one of the eOT_ values, status one of the eOS_ values (default eOS_ACTIVE). text is a text ID, or the text itself. parent: the number of the objective this one belongs to. focusPt: the number of a focus point (see FocusPt.Create).
+
+    Example (SabTaskObjective.lua):
+    ```lua
+    hMessage = HUD.AddObjective(ObjIcon, sString, priority, MainID, bOptional, 2)
+    ```
+]]
+---@param objectiveType ObjectiveType # one of the eOT_ values
+---@param text string # a text ID, or the text itself
+---@param priority integer
+---@param parent? integer # the number of the objective this one belongs to
+---@param optional? boolean
+---@param status? ObjectiveStatus
+---@param focusPt? integer # the number of a focus point (see FocusPt.Create)
+---@return integer
+function HUD.AddObjective(objectiveType, text, priority, parent, optional, status, focusPt)
+end
+
+--[[
+    Calls your function when the progress bar reaches the value.
+
+    Example (Act_3_Mission_5.lua):
+    ```lua
+    HUD.AddProgressBarCallback(self.TempObjectiveID, "Act_3_Mission_5.FailureToLaunch", 0, self, {})
+    ```
+]]
+---@param objective integer
+---@param callback string # the function to call, as "Module.Function"
+---@param value number
+---@param self? table # given to your function as its first value
+---@param data? table # a list; its values are given to your function at the end
+function HUD.AddProgressBarCallback(objective, callback, value, self, data)
+end
+
+--[[
+    Shows a subtitle for the given time in seconds. text is a text ID, or the text itself. Returns the handle of the message.
+
+    Example (Paris_1_Mission_1.lua):
+    ```lua
+    HUD.AddSubtitle("P1M1_Text.Message_ReceivedDynamite", 10)
+    ```
+]]
+---@param text string # a text ID, or the text itself
+---@param time? number
+---@param r? integer
+---@param g? integer
+---@param b? integer
+---@param speakerId? string
+---@return Handle
+function HUD.AddSubtitle(text, time, r, g, b, speakerId)
+end
+
+--[[
+    Shows a timer that starts at the given number of seconds and counts down, or up with countUp. At colorChangeTime its color changes to r, g, b (0 to 255).
+]]
+---@param time number
+---@param countUp? boolean
+---@param colorChangeTime? number
+---@param r? integer
+---@param g? integer
+---@param b? integer
+function HUD.AddTimer(time, countUp, colorChangeTime, r, g, b)
+end
+
+--[[
+    Shows a tooltip for the given time in seconds. text is a text ID, or the text itself. Returns the handle of the message.
+
+    Example (SabTaskObjective.lua):
+    ```lua
+    hMessage = HUD.AddToolTip(sString, duration, r, g, b)
+    ```
+]]
+---@param text string # a text ID, or the text itself
+---@param time? number
+---@param r? integer
+---@param g? integer
+---@param b? integer
+---@return Handle
+function HUD.AddToolTip(text, time, r, g, b)
+end
+
+--[[
+    Shows a message in the update box for the given time in seconds, in the color r, g, b (0 to 255). text is a text ID, or the text itself. after: the handle of a message this one follows. Returns the handle of the message.
+
+    Example (SabTaskObjective.lua):
+    ```lua
+    hMessage = HUD.AddUpdateBoxText(sString, duration, r, g, b, true)
+    ```
+]]
+---@param text string # a text ID, or the text itself
+---@param time? number
+---@param r? integer
+---@param g? integer
+---@param b? integer
+---@param newLine? boolean
+---@param after? Handle|integer # the handle of a message this one follows
+---@return Handle
+function HUD.AddUpdateBoxText(text, time, r, g, b, newLine, after)
+end
+
+--[[
+    Hides the arrow.
 ]]
 function HUD.ArrowOff()
 end
 
 --[[
-    Marker minimap icon for the objective.
+    Shows an arrow that points at an object or a position. After a handle, x, y and z are an offset.
 ]]
----@alias MarkerMinimapIcon integer
----| -1 # None
----| 0 # Primary
----| 1 # Freeplay
----| 2 # OffRadar
-
---[[
-    Objective marker type.
-]]
----@alias ObjectiveMarkerType integer
----| -1 # None
----| 0 # Primary
----| 1 # Freeplay
----| 2 # Retalk
----| 3 # Defend
----| 4 # Destroy
----| 5 # Goto
----| 6 # Kill
----| 7 # Use
-
---[[
-    TODO
-]]
----@param handle Handle # TODO
----@param minimapIcon MarkerMinimapIcon # TODO
----@param objectiveMarker ObjectiveMarkerType # TODO
----@param showMinimapMarker? boolean # TODO
----@param showWorldMarker? boolean # TODO
----@param rotateOn? boolean # TODO
----@param a7? number # TODO
----@param a8? string # TODO
----@return boolean # TODO
-function HUD.SetObjectiveMarker(handle, minimapIcon, objectiveMarker, showMinimapMarker, showWorldMarker, rotateOn, a7, a8)
+---@param object Handle|number
+---@param x? number # position
+---@param y? number # position (height)
+---@param z? number # position
+function HUD.ArrowOn(object, x, y, z)
 end
 
 --[[
-    Removes an objective marker by it's handle.
-]]
----@param handle Handle # TODO
----@return boolean # TODO
-function HUD.RemoveObjectiveMarker(handle)
-end
+    Removes all markers.
 
---[[
-    Shows or hides the minimap or world icon for an objective identified by the given handle.
-]]
----@param handle Handle # TODO
----@param showMinimapIcon boolean # TODO
----@param showWorldIcon boolean # TODO
-function HUD.ShowObjectiveMarker(handle, showMinimapIcon, showWorldIcon)
-end
-
---[[
-    Flashes the current objective marker.
-]]
----@param handle Handle # TODO
----@return boolean # TODO
-function HUD.FlashObjectiveMarker(handle, showMinimapIcon, showWorldIcon)
-end
-
---[[
-    Clears all objective markers.
+    Example (SabTask.lua):
+    ```lua
+    HUD.ClearAllObjectiveMarkers()
+    ```
 ]]
 function HUD.ClearAllObjectiveMarkers()
 end
 
 --[[
-    TODO
+    Removes all objectives.
+
+    Example (Paris_5_Mission_3.lua):
+    ```lua
+    HUD.ClearAllObjectives()
+    ```
 ]]
----@param handle Handle # TODO
----@return boolean # TODO
-function HUD.AddGroundDecal(handle)
+function HUD.ClearAllObjectives()
 end
 
 --[[
-    TODO
+    Removes a button prompt.
 ]]
----@param handle Handle # TODO
----@return boolean # TODO
-function HUD.RemoveGroundDecal(handle)
+---@param prompt integer
+function HUD.ClearButtonPrompt(prompt)
 end
 
 --[[
-    Creates a new timer, with optional setting to change the color of the timer after a given time.
+    Removes the course.
+
+    Example (Act_3_Mission_1.lua):
+    ```lua
+    HUD.ClearGPSCourse("ParisRace")
+    ```
 ]]
----@param time number # the starting time
----@param countUp? boolean # true to make the counter count up
----@param colorChangeTime? number # Time for changing the color of the timer
----@param r? number # the red component of the color
----@param g? number # the green component of the color
----@param b? number # the blue component of the color
-function HUD.AddTimer(time, countUp, colorChangeTime, r, g, b)
+function HUD.ClearGPSCourse()
 end
 
 --[[
-    Pauses the current timer.
+    Ends the way of SetGPSTarget.
+
+    Example (Act_1_GetCaught.lua):
+    ```lua
+    HUD.ClearGPSTarget()
+    ```
 ]]
----@param pause boolean # true to pause and false to resume
-function HUD.PauseTimer(pause)
+function HUD.ClearGPSTarget()
 end
 
 --[[
-    Removes the current timer.
-]]
-function HUD.RemoveTimer()
-end
-
---[[
-    TODO
-]]
----@param a1 number # TODO
----@param a2 string # TODO
----@param a3 string # TODO
----@return boolean # TODO
-function HUD.SetTutorialText(a1, a2, a3)
-end
-
---[[
-    TODO
-]]
-function HUD.ClearTutorialText()
-end
-
---[[
-    TODO
-]]
----@param tutorials table #
-function HUD.AddLoadScreenTutorials(tutorials)
-end
-
---[[
-    TODO
+    Removes the tips of the loading screen.
 ]]
 function HUD.ClearLoadScreenTutorials()
 end
 
 --[[
-    TODO
+    Shows the player's real place on the map again.
+
+    Example (Paris_3_Mission_1.lua):
+    ```lua
+    HUD.ClearPauseMenuPos()
+    ```
 ]]
----@param message string # TODO
----@param duration? number # TODO
----@param r? number # the red component of the color
----@param g? number # the green component of the color
----@param b? number # the blue component of the color
----@param newLine? boolean # TODO
----@param precursor? integer|Handle # TODO
----@return Handle # TODO
-function HUD.AddUpdateBoxText(message, duration, r, g, b, newLine, precursor)
-end
-
---[[
-    TODO
-]]
----@param a1 number # TODO
----@param a2 string # TODO
----@param a3 any # TODO
----@param a4 any # TODO
----@param a5 any # TODO
----@param a6? boolean # TODO
-function HUD.AddContraband(a1, a2, a3, a4, a5, a6)
-end
-
---[[
-    TODO
-]]
----@param message string # TODO
----@param duration? number # TODO
----@param r? number # the red component of the color
----@param g? number # the green component of the color
----@param b? number # the blue component of the color
----@param name? string # TODO
----@return Handle # TODO
-function HUD.AddSubtitle(message, duration, r, g, b, name)
-end
-
---[[
-    TODO
-]]
----@param message string # TODO
----@param duration? number # TODO
----@param r? number # the red component of the color
----@param g? number # the green component of the color
----@param b? number # the blue component of the color
----@return Handle # TODO
-function HUD.AddToolTip(message, duration, r, g, b)
-end
-
---[[
-    TODO
-]]
----@param hudType HUDTypes # TODO
----@param handle Handle # TODO
-function HUD.RemoveMessage(hudType, handle)
-end
-
---[[
-    TODO
-]]
----@param hudType HUDTypes # TODO
----@param handle Handle # TODO
----@param newMessage string # TODO
-function HUD.ModifyMessageString(hudType, handle, newMessage)
-end
-
---[[
-    TODO!
-    HAS NO EFFECT!
-]]
----@param hudType HUDTypes # TODO
----@param handle Handle # TODO
----@param r? number # the red component of the color
----@param g? number # the green component of the color
----@param b? number # the blue component of the color
-function HUD.ModifyMessageColor(hudType, handle, r, g, b)
-end
-
---[[
-    Objective type.
-]]
----@alias ObjectiveType integer
----| 0 # None
----| 1 # GoTo
----| 2 # Kill
----| 3 # Defend
----| 4 # Use
----| 5 # Destroy
----| 6 # Heart
----| 7 # Place
----| 8 # Lap
----| 9 # Timer
-
---[[
-    Objective status.
-]]
----@alias ObjectiveStatus integer
----| 0 # None
----| 1 # Inactive
----| 2 # Active
----| 3 # Cancelled
----| 4 # Completed
----| 5 # Failed
----| 6 # Selected
-
---[[
-    Creates a new objective with the given parameters.
-]]
----@param objectiveType ObjectiveType # TODO
----@param objectiveStr string # TODO
----@param priority integer # TODO
----@param parent number # TODO
----@param optional boolean # TODO
----@param status ObjectiveStatus # TODO
----@param focusPtName integer # TODO
----@return integer # TODO
-function HUD.AddObjective(objectiveType, objectiveStr, priority, parent, optional, status, focusPtName)
-end
-
-function HUD.SetupProgressBar()
-end
-
-function HUD.SetProgressBarValue()
-end
-
-function HUD.GetProgressBarValue()
-end
-
-function HUD.AddProgressBarCallback()
-end
-
-function HUD.SetObjectiveStatus()
-end
-
-function HUD.KeepObjectivesVisible()
-end
-
-function HUD.SetObjectiveText()
-end
-
-function HUD.RemoveObjective()
-end
-
-function HUD.ClearAllObjectives()
-end
-
-function HUD.SetGPSTarget()
-end
-
-function HUD.SetGPSTargetToFocus()
-end
-
-function HUD.ClearGPSTarget()
-end
-
-function HUD.SetGPSCourse()
-end
-
-function HUD.ClearGPSCourse()
-end
-
-function HUD.SetMinimapZoom()
-end
-
-function HUD.SetPauseMenuPos()
-end
-
 function HUD.ClearPauseMenuPos()
 end
 
-function HUD.AddButtonPrompt()
-end
+--[[
+    Removes the tutorial text.
 
-function HUD.ClearButtonPrompt()
-end
-
-function HUD.ShowMissionTitle()
-end
-
-function HUD.FlashRestrictedAreas()
-end
-
-function HUD.SetWaypoint()
-end
-
-function HUD.ClearWaypoint()
-end
-
-function HUD.HasWaypoint()
-end
-
-function HUD.GetWaypointPosition()
-end
-
-function HUD.SetEnableAllGPSEdgesInTrigger()
-end
-
-function HUD.SetTransitionScreenParams()
-end
-
-function HUD.PlayAdvancedTutorial()
-end
-
-function HUD.StartMiniGame()
-end
-
-function HUD.RemoveCheckpointFromMap()
+    Example (Act_1_GetCaught.lua):
+    ```lua
+    HUD.ClearTutorialText()
+    ```
+]]
+function HUD.ClearTutorialText()
 end
 
 --[[
-    TODO
-] ]
-function HUD.TEMP() end
+    Removes the waypoint.
+
+    Example (Act_1_Farm.lua):
+    ```lua
+    HUD.ClearWaypoint()
+    ```
 ]]
+function HUD.ClearWaypoint()
+end
+
+--[[
+    Makes the marker of an object flash. Without an object the icon of the focus points is shown. Returns true if it worked.
+
+    Example (Act_1_BarFight.lua):
+    ```lua
+    HUD.FlashObjectiveMarker()
+    ```
+]]
+---@param object? Handle
+---@return boolean
+function HUD.FlashObjectiveMarker(object)
+end
+
+--[[
+    Makes the restricted areas on the minimap flash.
+
+    Example (Act_1_GetCaught.lua):
+    ```lua
+    HUD.FlashRestrictedAreas()
+    ```
+]]
+function HUD.FlashRestrictedAreas()
+end
+
+--[[
+    Returns the value of an objective's progress bar.
+]]
+---@param objective integer
+---@return number
+function HUD.GetProgressBarValue(objective)
+end
+
+--[[
+    Returns the position of the waypoint: x, z.
+]]
+---@return number
+---@return number
+function HUD.GetWaypointPosition()
+end
+
+--[[
+    Returns true if there is a waypoint.
+]]
+---@return boolean
+function HUD.HasWaypoint()
+end
+
+--[[
+    Keeps the list of objectives on the screen; normally it hides after a while.
+
+    Example (P1FP_Traitor.lua):
+    ```lua
+    HUD.KeepObjectivesVisible(false)
+    ```
+]]
+---@param visible boolean
+function HUD.KeepObjectivesVisible(visible)
+end
+
+--[[
+    DEBUG FUNCTION: creates one part of the HUD (see HUDTypes).
+]]
+---@param hudType HUDTypes
+---@param movie? string
+function HUD.LoadObject(hudType, movie)
+end
+
+--[[
+    Changes the color of a message. hudType as in RemoveMessage. An earlier test in the game found no effect.
+]]
+---@param hudType HUDTypes
+---@param message Handle
+---@param r integer
+---@param g integer
+---@param b integer
+function HUD.ModifyMessageColor(hudType, message, r, g, b)
+end
+
+--[[
+    Changes the text of a message. hudType as in RemoveMessage.
+]]
+---@param hudType HUDTypes
+---@param message Handle
+---@param text string
+function HUD.ModifyMessageString(hudType, message, text)
+end
+
+--[[
+    Pauses the timer (true) or lets it go on (false).
+]]
+---@param pause boolean
+function HUD.PauseTimer(pause)
+end
+
+--[[
+    Shows one of the tutorials with pictures: a cHTM_Tutorial_ value. The callback runs when the player closes it.
+
+    Example (Paris_1_Mission_1B.lua):
+    ```lua
+    HUD.PlayAdvancedTutorial(cHTM_Tutorial_WTF, "Paris_1_Mission_1B.Reglastcheckpoint", self)
+    ```
+]]
+---@param template HUDTemplateId
+---@param callback? string # the function to call, as "Module.Function"
+---@param self? table # given to your function as its first value
+---@param data? table # a list; its values are given to your function at the end
+function HUD.PlayAdvancedTutorial(template, callback, self, data)
+end
+
+--[[
+    Removes the icon of a checkpoint from the map.
+]]
+---@param x number # position
+---@param y number # position (height)
+---@param z number # position
+function HUD.RemoveCheckpointFromMap(x, y, z)
+end
+
+--[[
+    Removes the mark on the ground. Returns true if it worked.
+
+    Example (SabTaskObjective.lua):
+    ```lua
+    HUD.RemoveGroundDecal(Handle(hGroundBlip))
+    ```
+]]
+---@param object Handle
+---@return boolean
+function HUD.RemoveGroundDecal(object)
+end
+
+--[[
+    Removes a message by its handle. hudType: 10 for tooltips, 11 for the update box, 12 for subtitles.
+
+    Example (SabTaskObjective.lua):
+    ```lua
+    HUD.RemoveMessage(tTextInfo.MessageType, tTextInfo.MessageHandle)
+    ```
+]]
+---@param hudType HUDTypes # 10 for tooltips, 11 for the update box, 12 for subtitles
+---@param message Handle
+function HUD.RemoveMessage(hudType, message)
+end
+
+--[[
+    Removes an objective: as completed, or as cancelled with true.
+
+    Example (SabTaskObjective.lua):
+    ```lua
+    HUD.RemoveObjective(tTextInfo.MessageHandle, true)
+    ```
+]]
+---@param objective integer
+---@param cancelled? boolean
+function HUD.RemoveObjective(objective, cancelled)
+end
+
+--[[
+    Removes the marker of an object. Returns true if it worked.
+
+    Example (AAManager.lua):
+    ```lua
+    HUD.RemoveObjectiveMarker(Handle(AAManager.GetCannonName(self)))
+    ```
+]]
+---@param object Handle
+---@return boolean
+function HUD.RemoveObjectiveMarker(object)
+end
+
+--[[
+    Removes the timer.
+
+    Example (Paris_5_Mission_3.lua):
+    ```lua
+    HUD.RemoveTimer()
+    ```
+]]
+function HUD.RemoveTimer()
+end
+
+--[[
+    Allows or forbids the GPS to use the roads inside a trigger region.
+
+    Example (Paris_4_Mission_1B.lua):
+    ```lua
+    HUD.SetEnableAllGPSEdgesInTrigger("Missions\\paris_4\\mission_1b\\main\\NearCheckpointTrig", true)
+    ```
+]]
+---@param trigger string
+---@param enable boolean
+function HUD.SetEnableAllGPSEdgesInTrigger(trigger, enable)
+end
+
+--[[
+    Shows a course, for example the race "ParisRace", on the minimap.
+
+    Example (FP_CountryRace_1.lua):
+    ```lua
+    HUD.SetGPSCourse("FP_CountryRace_1")
+    ```
+]]
+---@param course string
+function HUD.SetGPSCourse(course)
+end
+
+--[[
+    Shows the way to an object or to a position (x, z) on the minimap.
+
+    Example (SabTaskObjectiveDeliver.lua):
+    ```lua
+    HUD.SetGPSTarget(hRequiredVehicle)
+    ```
+]]
+---@param target Handle|number
+---@param z? number # position
+function HUD.SetGPSTarget(target, z)
+end
+
+--[[
+    Shows the way to the current focus point.
+]]
+function HUD.SetGPSTargetToFocus()
+end
+
+--[[
+    Zooms the minimap (true), with an optional factor such as 0.7, or goes back to normal (false).
+
+    Example (Paris_3_Mission_1.lua):
+    ```lua
+    HUD.SetMinimapZoom(true, 0.7)
+    ```
+]]
+---@param zoom boolean
+---@param factor? number
+function HUD.SetMinimapZoom(zoom, factor)
+end
+
+--[[
+    Marks an object or person as an objective. minimapIcon is one of the cMMI_ values, worldIcon one of the cOM_ values. trackOffRadar: keep the icon at the edge of the minimap when the object is far away. Returns true if it worked.
+
+    Example (AmbientRubberStamp.lua):
+    ```lua
+    HUD.SetObjectiveMarker(hEntity, cMMI_Destroy, cOM_Destroy, true, false, true)
+    ```
+]]
+---@param object Handle
+---@param minimapIcon MarkerMinimapIcon # one of the cMMI_ values
+---@param worldIcon ObjectiveMarkerType
+---@param showOnMinimap? boolean
+---@param showInWorld? boolean
+---@param trackOffRadar? boolean # keep the icon at the edge of the minimap when the object is far away
+---@param height? number
+---@param name? string
+---@return boolean
+function HUD.SetObjectiveMarker(object, minimapIcon, worldIcon, showOnMinimap, showInWorld, trackOffRadar, height, name)
+end
+
+--[[
+    Sets the status of an objective: one of the eOS_ values, for example eOS_COMPLETED.
+]]
+---@param objective integer
+---@param status ObjectiveStatus
+function HUD.SetObjectiveStatus(objective, status)
+end
+
+--[[
+    Changes the text of an objective. If the text has places for values, give their number and the values, for example 2, done, total.
+
+    Example (SabTaskObjective.lua):
+    ```lua
+    HUD.SetObjectiveText(hMessage, sNewString, 2, self._CompletedCount, self:GetQuota())
+    ```
+]]
+---@param objective integer
+---@param text string
+---@param valueCount? integer
+---@param value1? any
+---@param value2? any
+function HUD.SetObjectiveText(objective, text, valueCount, value1, value2)
+end
+
+--[[
+    Sets the place of the player shown on the map of the pause menu, for example while they are in an interior.
+
+    Example (Paris_3_Mission_1.lua):
+    ```lua
+    HUD.SetPauseMenuPos(-684.3644, 55.297977, 607.72186)
+    ```
+]]
+---@param x number # position
+---@param y number # position (height)
+---@param z number # position
+function HUD.SetPauseMenuPos(x, y, z)
+end
+
+--[[
+    Sets the value of an objective's progress bar.
+
+    Example (P1FP_Traitor.lua):
+    ```lua
+    HUD.SetProgressBarValue(self.hHUDObjective, self.nCurrentAwareness)
+    ```
+]]
+---@param objective integer
+---@param value number
+function HUD.SetProgressBarValue(objective, value)
+end
+
+--[[
+    Switches the whole HUD to a template: one of the cHTM_ values, for example cHTM_Default.
+
+    Example (Paris_1_Mission_1B.lua):
+    ```lua
+    HUD.SetTemplate(cHTM_Tutorial_Disguise)
+    ```
+]]
+---@param template HUDTemplateId
+function HUD.SetTemplate(template)
+end
+
+--[[
+    Sets the picture and the music for the next transition screen.
+]]
+---@param name? string
+---@param locale string
+---@param intensity string
+function HUD.SetTransitionScreenParams(name, locale, intensity)
+end
+
+--[[
+    Shows a tutorial text for the given time in seconds. Both are IDs of the game's text files. Returns false if one doesn't exist.
+
+    Example (Saboteur.lua):
+    ```lua
+    HUD.SetTutorialText(0, tSabSelf.tMultiTip[tSabSelf.nCurrentMultiTipPage], cSOLDIER_JUMP)
+    ```
+]]
+---@param time number
+---@param titleId string
+---@param textId string
+---@return boolean
+function HUD.SetTutorialText(time, titleId, textId)
+end
+
+--[[
+    Sets a waypoint on the map.
+
+    Example (Act_1_Farm.lua):
+    ```lua
+    HUD.SetWaypoint(1183, -1710)
+    ```
+]]
+---@param x number # position
+---@param z number # position
+---@param radius? number
+function HUD.SetWaypoint(x, z, radius)
+end
+
+--[[
+    Gives an objective a progress bar: either with the handle of an object, whose health it shows, or with minimum, maximum and start value.
+
+    Example (Act_3_Mission_5.lua):
+    ```lua
+    HUD.SetupProgressBar(self.TempObjectiveID, self.nTimer, 0, self.nTimer)
+    ```
+]]
+---@param objective integer
+---@param targetOrMin? Handle|number
+---@param max? number
+---@param value? number
+function HUD.SetupProgressBar(objective, targetOrMin, max, value)
+end
+
+--[[
+    Shows the title of a mission, for example "MissionNames_Text.A1M4b".
+
+    Example (SabTaskMission.lua):
+    ```lua
+    HUD.ShowMissionTitle(tConfig.sSaveMissionNameID, tConfig.sActNameID)
+    ```
+]]
+---@param titleId string
+---@param subtitleId? string
+function HUD.ShowMissionTitle(titleId, subtitleId)
+end
+
+--[[
+    Shows or hides the icons of a marker without removing it.
+
+    Example (SabTask.lua):
+    ```lua
+    HUD.ShowObjectiveMarker(tMarker.Marker, tMarker.bMiniMapIcon, tMarker.bWorldIcon)
+    ```
+]]
+---@param object Handle
+---@param showOnMinimap boolean
+---@param showInWorld boolean
+function HUD.ShowObjectiveMarker(object, showOnMinimap, showInWorld)
+end
+
+--[[
+    Starts a minigame of the DLC.
+]]
+---@param name string
+function HUD.StartMiniGame(name)
+end
+
+--[[
+    DEBUG FUNCTION: deletes one part of the HUD (see HUDTypes).
+]]
+---@param hudType HUDTypes
+function HUD.UnloadObject(hudType)
+end

@@ -3,10 +3,32 @@
 name = "The Saboteur Lua API"
 
 words = {
-    'HUD',
+    'Actor%.%w+',
+    'AttractionPt%.%w+',
+    'Checkpoint%.%w+',
+    'Cin%.%w+',
+    'Combat%.%w+',
+    'Damage%.%w+',
+    'Filter%.%w+',
+    'FocusPt%.%w+',
+    'Freeplay%.%w+',
     'HUD%.%w+',
-    'Util',
-    'Util%.%w+'
+    'Inventory%.%w+',
+    'Nav%.%w+',
+    'Object%.%w+',
+    'Render%.%w+',
+    'Sabotage%.%w+',
+    'SaveLoad%.%w+',
+    'Searchlight%.%w+',
+    'Sensory%.%w+',
+    'Sound%.%w+',
+    'Squad%.%w+',
+    'Suspicion%.%w+',
+    'Train%.%w+',
+    'Trigger%.%w+',
+    'Util%.%w+',
+    'Vehicle%.%w+',
+    'Zone%.%w+'
 }
 
 configs = {

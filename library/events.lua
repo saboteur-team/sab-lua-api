@@ -1,0 +1,118 @@
+---@meta
+
+---The kinds of events for Util.CreateEvent. docs/events.md explains them.
+---@alias ScriptEventType string
+---| "TimerEvent" # After a time.
+---| "TimeOfDayEvent" # At a time of day.
+---| "StreamEvent" # When objects are loaded (or unloaded).
+---| "ProximityEvent" # When two objects, or an object and a position, are close to each other (or far apart).
+---| "ProximityEventBone" # Like ProximityEvent, but measured to a bone.
+---| "DeathEvent" # When an object dies or is destroyed.
+---| "DamageEvent" # When an object takes damage.
+---| "EnteredVehicleEvent" # When someone gets into a vehicle.
+---| "SeatChangedEvent" # When someone gets into a certain seat.
+---| "SeatEmptyEvent" # When a seat is empty.
+---| "SeatsFilledEvent" # When all these seats are taken.
+---| "SeeLocatorEvent" # When someone looks at a place for a while.
+---| "InventoryCheckEvent" # When a person has a certain item.
+---| "CinematicDoneEvent" # When a cinematic is over.
+---| "OnDeath" # Target dies.
+---| "OnDamage" # Target takes damage.
+---| "OnSpawn" # Target is spawned.
+---| "OnTriggerEnter" # Someone enters the trigger region Target.
+---| "OnTriggerExit" # Someone leaves the trigger region Target.
+---| "OnVehicleEnter" # Target, or someone into the vehicle Target, gets in.
+---| "OnVehicleExit" # Someone gets out.
+---| "OnActorComplete" # Someone has finished using the attraction point Target.
+---| "OnActorEnter" # Someone starts to use the attraction point Target.
+---| "OnCombatEnter" # Target starts to fight.
+---| "OnCombatExit" # Target stops fighting.
+---| "OnEscalation" # The alarm level changes.
+---| "OnEscalationLite" # The light alarm starts.
+---| "OnHuntSuccess" # Target finds whom they hunt.
+---| "OnHuntFail" # Target gives up the hunt.
+---| "OnPaperCheckPass" # Target passes a check of the papers.
+---| "OnPaperCheckFail" # Target fails a check of the papers.
+---| "OnSabotage" # Target puts explosives somewhere.
+---| "OnSabotageExplode" # The charge Target explodes.
+---| "OnItemPickup" # Target picks an item up.
+---| "OnIdleScriptedEnter" # Target gets into the scripted idle state.
+---| "OnIdleScriptedExit" # Target leaves the scripted idle state.
+---| "OnMeleeAttack" # Target strikes.
+---| "OnPanicEnter" # Target panics.
+---| "OnPanicExit" # Target calms down.
+---| "OnSeatLocked" # Someone tries a locked seat.
+---| "OnKissed" # Target is kissed.
+---| "OnShopEnter" # The player opens a shop.
+---| "OnShopExit" # The player closes a shop.
+---| "OnActivated"
+---| "OnActorIdleBegin"
+---| "OnActorUsed"
+---| "OnBaseEscalation0"
+---| "OnBaseEscalation1"
+---| "OnButtonPress"
+---| "OnCheckpointEntered"
+---| "OnEscLiteSuspRadius"
+---| "OnEscalation0"
+---| "OnEscalation1"
+---| "OnEscalation2"
+---| "OnEscalation3"
+---| "OnEscalation4"
+---| "OnEscalation5"
+---| "OnExit"
+---| "OnInvestigateFail"
+---| "OnInvestigateSuccess"
+---| "OnPaperCheckComplete"
+---| "OnPaperCheckSuccess"
+---| "OnSabotageDeleted"
+---| "OnSabotageLight"
+---| "OnStateChange"
+---| "OnWeaponFire"
+
+---The first value of Util.CreateEvent. Which fields count depends on EventType.
+---@class ScriptEvent
+---@field EventType ScriptEventType
+---@field Time? number # seconds; TimerEvent
+---@field Hour? integer # 0 to 23; TimeOfDayEvent
+---@field Minute? integer # 0 to 59; TimeOfDayEvent
+---@field Second? integer # 0 to 59; TimeOfDayEvent
+---@field Year? integer # TimeOfDayEvent
+---@field Month? integer # TimeOfDayEvent
+---@field Day? integer # TimeOfDayEvent
+---@field Objects? table # a list of names; StreamEvent
+---@field WaitForGameObject? boolean # wait until the objects and their scripts are ready; StreamEvent
+---@field WaitForPhysics? boolean # wait until their collision is ready; StreamEvent
+---@field WaitForPathfinding? boolean # wait until people can find their way around them; StreamEvent
+---@field WaitForStreamOut? boolean # wait until the objects are gone instead; StreamEvent
+---@field ObjectA? Handle # the first object; ProximityEvent, ProximityEventBone
+---@field ObjectB? Handle # the second object; ProximityEvent, ProximityEventBone
+---@field PosX? number # a position instead of ObjectB; ProximityEvent
+---@field PosY? number # ProximityEvent
+---@field PosZ? number # ProximityEvent
+---@field Proximity? number # the distance; ProximityEvent, ProximityEventBone, SeeLocatorEvent
+---@field Negate? boolean # true: when they are further apart than the distance; ProximityEvent, ProximityEventBone
+---@field Check3D? boolean # true: the height counts, too; ProximityEvent, ProximityEventBone
+---@field Filter? integer # only people who fit this filter, see Filter.New; ProximityEvent
+---@field BoneA? Handle # a bone of ObjectA; ProximityEventBone
+---@field BoneB? Handle # a bone of ObjectB, see Object.GetBoneHandleFromCarriage; ProximityEventBone
+---@field ObjectHandle? Handle # the object or person; DeathEvent, DamageEvent, EnteredVehicleEvent
+---@field ObjectName? string # the name of the object, if it may not be loaded yet; DamageEvent
+---@field MinDamage? number # ignore less damage than this; DamageEvent
+---@field AnyChange? boolean # every change of the health counts; DamageEvent
+---@field VehicleHandle? Handle # only this vehicle; EnteredVehicleEvent
+---@field VehicleBlueprint? string # only vehicles of this blueprint; EnteredVehicleEvent
+---@field Vehicle? Handle|string # the vehicle; SeatChangedEvent, SeatEmptyEvent, SeatsFilledEvent
+---@field SeatName? string|Handle # the seat, for example "PILOT"; SeatChangedEvent, SeatEmptyEvent
+---@field Passenger? Handle # only this person; SeatChangedEvent
+---@field SeatNames? table # a list of seats; SeatsFilledEvent
+---@field Locator? Handle|string # the place to look at; SeeLocatorEvent
+---@field Seer? Handle # who has to look; the player by default; SeeLocatorEvent
+---@field InViewTime? number # for how many seconds; SeeLocatorEvent
+---@field HumanHandle? Handle # the person; InventoryCheckEvent
+---@field Item? string # the item; InventoryCheckEvent
+---@field IsBlueprint? boolean # Item is the name of a blueprint; InventoryCheckEvent
+---@field ItemInHand? boolean # the item has to be in the hand; InventoryCheckEvent
+---@field WeaponOnly? boolean # only weapons count; InventoryCheckEvent
+---@field CinematicName? string # the name of the cinematic; CinematicDoneEvent
+---@field Target? Handle # for the "On..." events: whose event it is
+---@field EventName? string # a name of your choice for Util.KillEvent
