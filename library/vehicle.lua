@@ -120,8 +120,8 @@ end
 ---@param speed number
 ---@param turnRight number
 ---@param time number
----@param option? boolean # meaning unknown
-function Vehicle.Crash(vehicle, speed, turnRight, time, option)
+---@param handBrake? boolean
+function Vehicle.Crash(vehicle, speed, turnRight, time, handBrake)
 end
 
 --[[
@@ -676,9 +676,9 @@ end
 ---@param road string
 ---@param finishLine? string
 ---@param laps? integer
----@param value2? integer
----@param value3? integer
-function Vehicle.SetPlayerRoad(road, finishLine, laps, value2, value3)
+---@param playerLap? integer
+---@param maxRacers? integer
+function Vehicle.SetPlayerRoad(road, finishLine, laps, playerLap, maxRacers)
 end
 
 --[[
@@ -848,7 +848,7 @@ function Vehicle.SetRacerTarget(racer, target, distance)
 end
 
 --[[
-    Starts or ends the race mode. hudOnly: change only the display.
+    Starts or ends the race mode. hudOnly: change only the display. timerMode is one of the cRH_ values.
 
     Example (Act_1_RaceToGermany.lua):
     ```lua
@@ -857,8 +857,8 @@ end
 ]]
 ---@param racing boolean
 ---@param hudOnly? boolean # change only the display
----@param value? integer
-function Vehicle.SetRacing(racing, hudOnly, value)
+---@param timerMode? integer # one of the cRH_ values
+function Vehicle.SetRacing(racing, hudOnly, timerMode)
 end
 
 --[[
@@ -898,7 +898,7 @@ function Vehicle.SetTakeDamageInCinematic(vehicle, enable)
 end
 
 --[[
-    Prepares a race on a road, with the name of its finish line ("FinishLine" by default). The first number seems to be the laps (default 2); the other two (0 and 1 by default) are unknown.
+    Prepares a race on a road, with the name of its finish line ("FinishLine" by default). laps is 2 by default, playerLap (the lap the player starts in) 0 and maxRacers 1.
 
     Example (RaceDayController.lua):
     ```lua
@@ -908,9 +908,9 @@ end
 ---@param road string
 ---@param finishLine? string
 ---@param laps? integer
----@param value2? integer
----@param value3? integer
-function Vehicle.SetupRace(road, finishLine, laps, value2, value3)
+---@param playerLap? integer
+---@param maxRacers? integer
+function Vehicle.SetupRace(road, finishLine, laps, playerLap, maxRacers)
 end
 
 --[[

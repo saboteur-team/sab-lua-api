@@ -111,7 +111,7 @@ function Combat.ClearTargetFlags(actor)
 end
 
 --[[
-    Makes a person perform a melee move on a target, for example "gr_lapel_throw_front".
+    Makes a person perform a melee move on a target, for example "gr_lapel_throw_front". force: also a move the person has not learned.
 
     Example (Paris_1_Mission_1.lua):
     ```lua
@@ -121,8 +121,8 @@ end
 ---@param actor Handle
 ---@param move string
 ---@param target Handle
----@param option? boolean # meaning unknown
-function Combat.DoMeleeMove(actor, move, target, option)
+---@param force? boolean # also a move the person has not learned
+function Combat.DoMeleeMove(actor, move, target, force)
 end
 
 --[[
@@ -407,7 +407,7 @@ function Combat.SetHostileTargetsOnly(actor, hostileOnly)
 end
 
 --[[
-    Makes the actor search for a target. Give an object, a position (x, y, z), or nil to search where it stands. run: it runs in the first seconds. The callback runs at the end of the hunt. What the two options change is not certain.
+    Makes the actor search for a target. Give an object, a position (x, y, z), or nil to search where it stands. run: it runs in the first seconds. The callback runs at the end of the hunt. lookAround: it stops for a second to look around. investigateFirst: judging by its name in the scripts, it checks the place before it searches.
 
     Example (Veh.lua):
     ```lua
@@ -417,13 +417,13 @@ end
 ---@param actor Handle
 ---@param target? Handle
 ---@param run? boolean # it runs in the first seconds
----@param option boolean # meaning unknown
+---@param lookAround boolean # it stops for a second to look around
 ---@param callback? string # the function to call, as "Module.Function"
 ---@param self? table # given to your function as its first value
 ---@param data? table # a list; its values are given to your function at the end
----@param option2? boolean # meaning unknown
----@overload fun(actor: Handle, x: number, y: number, z: number, run?: boolean, option: boolean, callback?: string, self?: table, data?: table, option2?: boolean)
-function Combat.SetHunt(actor, target, run, option, callback, self, data, option2)
+---@param investigateFirst? boolean # judging by its name in the scripts, it checks the place before it searches
+---@overload fun(actor: Handle, x: number, y: number, z: number, run?: boolean, lookAround: boolean, callback?: string, self?: table, data?: table, investigateFirst?: boolean)
+function Combat.SetHunt(actor, target, run, lookAround, callback, self, data, investigateFirst)
 end
 
 --[[

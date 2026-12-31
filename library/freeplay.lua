@@ -212,7 +212,7 @@ function Freeplay.UnloadAmbientFreeplay(unload)
 end
 
 --[[
-    Unlocks one ambient target by its tag, for example "fp_amb_p1_radar_07".
+    Unlocks (or with disable, locks again) one ambient target by its tag, for example "fp_amb_p1_radar_07".
 
     Example (Paris_1_Mission_1.lua):
     ```lua
@@ -220,13 +220,13 @@ end
     ```
 ]]
 ---@param tag Handle|string
----@param option1? boolean # meaning unknown
----@param option2? boolean # meaning unknown
-function Freeplay.UnlockAmbientTag(tag, option1, option2)
+---@param force? boolean
+---@param disable? boolean
+function Freeplay.UnlockAmbientTag(tag, force, disable)
 end
 
 --[[
-    Unlocks all ambient targets of the types in the list.
+    Unlocks (or with disable, locks again) all ambient targets of the types in the list.
 
     Example (AmbientRubberStamp.lua):
     ```lua
@@ -234,9 +234,9 @@ end
     ```
 ]]
 ---@param types table
----@param option1? boolean # meaning unknown
----@param option2? boolean # meaning unknown
-function Freeplay.UnlockAmbientType(types, option1, option2)
+---@param force? boolean
+---@param disable? boolean
+function Freeplay.UnlockAmbientType(types, force, disable)
 end
 
 --[[

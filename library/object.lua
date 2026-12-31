@@ -331,7 +331,7 @@ function Object.LocatorSetParent(locator, parent)
 end
 
 --[[
-    Like PlayerTeleportToPos, but to a locator object.
+    Like PlayerTeleportToPos, but to a locator object, and fadeIn is true by default.
 
     Example (Connect_ST_325_Escape.lua):
     ```lua
@@ -339,17 +339,17 @@ end
     ```
 ]]
 ---@param locator Handle
----@param stayFaded? boolean
----@param option? boolean # meaning unknown
+---@param fadeIn? boolean
+---@param quickFade? boolean
 ---@param callback? string # the function to call, as "Module.Function"
 ---@param self? table # given to your function as its first value
 ---@param data? table # a list; its values are given to your function at the end
 ---@overload fun(locator: Handle, callback?: string, self?: table, data?: table)
-function Object.PlayerTeleportToLocator(locator, stayFaded, option, callback, self, data)
+function Object.PlayerTeleportToLocator(locator, fadeIn, quickFade, callback, self, data)
 end
 
 --[[
-    Teleports the player, with a fade and loading of the area. The scripts pass a bool before the callback; judging by their use it decides about the fade. The callback runs when the player has arrived.
+    Teleports the player, with a fade and loading of the area. fadeIn: fade back in on arrival (default false); without it the script has to do that. quickFade: a shorter fade. The callback runs when the player has arrived.
 
     Example (Teleporter.lua):
     ```lua
@@ -360,13 +360,13 @@ end
 ---@param y number # position (height)
 ---@param z number # position
 ---@param angle number # direction in degrees
----@param stayFaded? boolean
----@param option? boolean # meaning unknown
+---@param fadeIn? boolean # fade back in on arrival (default false); without it the script has to do that
+---@param quickFade? boolean # a shorter fade
 ---@param callback? string # the function to call, as "Module.Function"
 ---@param self? table # given to your function as its first value
 ---@param data? table # a list; its values are given to your function at the end
 ---@overload fun(x: number, y: number, z: number, angle: number, callback?: string, self?: table, data?: table)
-function Object.PlayerTeleportToPos(x, y, z, angle, stayFaded, option, callback, self, data)
+function Object.PlayerTeleportToPos(x, y, z, angle, fadeIn, quickFade, callback, self, data)
 end
 
 --[[
@@ -443,7 +443,7 @@ function Object.SetKeyFramed(object, keyFramed)
 end
 
 --[[
-    Tells the game whether the player is on a mission.
+    Tells the game whether the player is on a mission. noWitnessEligible: finishing it without an alarm, or in disguise all the time, counts for the achievements.
 
     Example (SabTaskMission.lua):
     ```lua
@@ -452,8 +452,8 @@ end
 ]]
 ---@param player Handle
 ---@param active boolean
----@param option? boolean # meaning unknown
-function Object.SetOnActiveMission(player, active, option)
+---@param noWitnessEligible? boolean # finishing it without an alarm, or in disguise all the time, counts for the achievements
+function Object.SetOnActiveMission(player, active, noWitnessEligible)
 end
 
 --[[

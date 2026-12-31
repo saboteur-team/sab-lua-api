@@ -21,7 +21,7 @@ function Zone.Enable(zone, enable, transition)
 end
 
 --[[
-    Changes the state of a zone. state is one of the cZONESTATE_ values, transition one of the cENT_ values.
+    Changes the state of a zone. state is one of the cZONESTATE_ values, transition one of the cENT_ values. waitForTransition: show the colour change of the area (only for high will to fight).
 
     Example (SabTaskObjectiveEmpty.lua):
     ```lua
@@ -31,9 +31,9 @@ end
 ---@param zone Handle|string
 ---@param state ZoneState # one of the cZONESTATE_ values
 ---@param transition ZoneTransition
----@param option? boolean # meaning unknown
+---@param waitForTransition? boolean # show the colour change of the area (only for high will to fight)
 ---@param callback? string # the function to call, as "Module.Function"
 ---@param self? table # given to your function as its first value
 ---@param data? table # a list; its values are given to your function at the end
-function Zone.SwitchState(zone, state, transition, option, callback, self, data)
+function Zone.SwitchState(zone, state, transition, waitForTransition, callback, self, data)
 end

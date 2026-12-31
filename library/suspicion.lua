@@ -56,7 +56,7 @@ function Suspicion.EnableEscalationVehicles(enable)
 end
 
 --[[
-    Sets whether bystanders help the player in areas with high will to fight.
+    Sets whether bystanders help the player in areas with high will to fight. updateNow: also change an alarm that is already on (default true).
 
     Example (RewardsManager.lua):
     ```lua
@@ -64,8 +64,8 @@ end
     ```
 ]]
 ---@param enable boolean
----@param option? boolean # meaning unknown
-function Suspicion.EnableEspritDeCorps(enable, option)
+---@param updateNow? boolean # also change an alarm that is already on (default true)
+function Suspicion.EnableEspritDeCorps(enable, updateNow)
 end
 
 --[[
@@ -380,7 +380,7 @@ function Suspicion.SetWhistleEscalationEnabled(soldier, enable)
 end
 
 --[[
-    Makes the area around an object suspicious and returns its number for KillSuspicionRadius. value is 5 by default, its meaning is unknown.
+    Makes the area around an object suspicious and returns its number for KillSuspicionRadius. height: how far above or below the object it still counts (default 5).
 
     Example (P1FP_Jailbreak.lua):
     ```lua
@@ -389,7 +389,7 @@ end
 ]]
 ---@param object Handle
 ---@param radius number
----@param value? number
+---@param height? number # how far above or below the object it still counts (default 5)
 ---@return integer
-function Suspicion.SetupSuspicionRadius(object, radius, value)
+function Suspicion.SetupSuspicionRadius(object, radius, height)
 end

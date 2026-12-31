@@ -602,9 +602,9 @@ end
 ]]
 ---@param interior string
 ---@param door? string
----@param option1? boolean # meaning unknown
----@param option2? boolean # meaning unknown
-function Util.ExitInterior(interior, door, option1, option2)
+---@param noFadeIn? boolean
+---@param noFadeOut? boolean
+function Util.ExitInterior(interior, door, noFadeIn, noFadeOut)
 end
 
 --[[
@@ -900,9 +900,9 @@ end
 ]]
 ---@param name string
 ---@param achievement integer
----@param value? integer
+---@param count? integer
 ---@return boolean
-function Util.IsAchievementGranted(name, achievement, value)
+function Util.IsAchievementGranted(name, achievement, count)
 end
 
 --[[
@@ -1284,11 +1284,11 @@ end
 ---@param node string
 ---@param interior string
 ---@param priority? integer
----@param option? boolean # meaning unknown
+---@param waitForObjects? boolean
 ---@param queued? boolean
 ---@param unload? boolean
 ---@param now? boolean
-function Util.RequestNode(node, interior, priority, option, queued, unload, now)
+function Util.RequestNode(node, interior, priority, waitForObjects, queued, unload, now)
 end
 
 --[[
@@ -1953,11 +1953,11 @@ function Util.UnlockPerk(perk, level, option)
 end
 
 --[[
-    Unlocks the reward of a perk.
+    Unlocks the reward of a perk, or takes it away when unlock is false.
 ]]
 ---@param reward string|integer
----@param option? boolean # meaning unknown
-function Util.UnlockPerkReward(reward, option)
+---@param unlock? boolean
+function Util.UnlockPerkReward(reward, unlock)
 end
 
 --[[

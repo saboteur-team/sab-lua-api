@@ -1209,8 +1209,8 @@ end
 ---@param talkable boolean
 ---@param structure? string # the name of a conversation structure and is only used when talkable is true; conversation is the name of a single conversation
 ---@param conversation? string
----@param missionStarterOption? boolean
-function Actor.SetTalkable(actor, talkable, structure, conversation, missionStarterOption)
+---@param movePlayer? boolean
+function Actor.SetTalkable(actor, talkable, structure, conversation, movePlayer)
 end
 
 --[[

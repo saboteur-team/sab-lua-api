@@ -322,7 +322,7 @@ end
     ```
 ]]
 ---@param target Handle
----@param value number
----@param option? boolean # meaning unknown
-function Nav.TreysMoveSeanToPointDangerous(target, value, option)
+---@param arriveDistance number
+---@param sprint? boolean
+function Nav.TreysMoveSeanToPointDangerous(target, arriveDistance, sprint)
 end

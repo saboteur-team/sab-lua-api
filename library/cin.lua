@@ -209,7 +209,7 @@ function Cin.PlayBinkMovie(name, option1, option2)
 end
 
 --[[
-    Plays a cinematic. loop may be left out: the callback can follow the name directly. The callback runs when the cinematic ends. The last two options are not understood yet.
+    Plays a cinematic. loop may be left out: the callback can follow the name directly. The callback runs when the cinematic ends. quickTransition uses a very short fade (0.1 seconds). musicLocale is the music that plays with it.
 
     Example (P2FP_RadioSwap.lua):
     ```lua
@@ -221,10 +221,10 @@ end
 ---@param callback? string # the function to call, as "Module.Function"
 ---@param self? table # given to your function as its first value
 ---@param data? table # a list; its values are given to your function at the end
----@param option? boolean # meaning unknown
----@param resultName? string
----@overload fun(name: string, callback?: string, self?: table, data?: table, option?: boolean, resultName?: string)
-function Cin.PlayCinematic(name, loop, callback, self, data, option, resultName)
+---@param quickTransition? boolean
+---@param musicLocale? string # the music that plays with it
+---@overload fun(name: string, callback?: string, self?: table, data?: table, quickTransition?: boolean, musicLocale?: string)
+function Cin.PlayCinematic(name, loop, callback, self, data, quickTransition, musicLocale)
 end
 
 --[[
@@ -237,7 +237,7 @@ function Cin.PlayComplexAnim(actor, name, values)
 end
 
 --[[
-    Plays a conversation. The callback runs when it ends.
+    Plays a conversation. The callback runs when it ends. waitForHud: it starts only after a screen that stops the game is closed.
 
     Example (Act_3_Mission_1.lua):
     ```lua
@@ -248,8 +248,8 @@ end
 ---@param callback? string # the function to call, as "Module.Function"
 ---@param self? table # given to your function as its first value
 ---@param data? table # a list; its values are given to your function at the end
----@param option? boolean # meaning unknown
-function Cin.PlayConversation(name, callback, self, data, option)
+---@param waitForHud? boolean # it starts only after a screen that stops the game is closed
+function Cin.PlayConversation(name, callback, self, data, waitForHud)
 end
 
 --[[
